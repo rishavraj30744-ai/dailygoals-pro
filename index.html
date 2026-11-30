@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DailyGoals" />
+  <title>DailyGoals Pro — Mobile</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Top App Bar -->
+    <header class="m-header">
+      <div class="m-brand">
+        <img src="./icons/icon-192.png" alt="Logo" class="m-logo" />
+        <div>
+          <div class="m-title">DailyGoals <span class="m-pro">PRO</span></div>
+          <div class="m-sub" id="mDateLabel">Today</div>
+        </div>
+      </div>
+      <div class="m-header-right">
+        <span class="m-streak-pill" id="mStreakPill">🔥 0d</span>
+        <button class="m-icon-btn hidden" id="installPwaBtn" title="Install App">📲</button>
+        <button class="m-icon-btn" id="mThemeBtn" title="Switch Theme">🎨</button>
+      </div>
+    </header>
+
+    <!-- Scrollable Screen Content -->
+    <main class="m-content">
+      <!-- Tab 1: Home Dashboard -->
+      <section class="m-tab active" id="tab-home">
+        <div class="hero-card">
+          <div class="hero-text">
+            <div class="hero-greeting" id="mGreeting">Hello, Achiever!</div>
+            <div class="hero-sub" id="mHeroSummary">0 of 0 goals completed today</div>
+            <div class="hero-badges">
+              <span class="mini-pill" id="mLevelBadge">Lv 1 • 0 XP</span>
+              <span class="mini-pill" id="mFocusBadge">⚡ 0m Focus</span>
+            </div>
+          </div>
+          <div class="hero-ring" id="mHomeRing"></div>
+        </div>
+
+        <div class="m-kpi-row">
+          <div class="m-kpi">
+            <span>Active</span>
+            <strong id="mKpiActive">0</strong>
+          </div>
+          <div class="m-kpi">
+            <span>Done</span>
+            <strong id="mKpiDone" class="text-success">0</strong>
+          </div>
+          <div class="m-kpi">
+            <span>Missed</span>
+            <strong id="mKpiMissed" class="text-danger">0</strong>
+          </div>
+          <div class="m-kpi">
+            <span>Habits</span>
+            <strong id="mKpiHabits">0/0</strong>
+          </div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>Quick Add Goal</h2>
+          </div>
+          <div class="m-quick-add">
+            <input type="text" id="mQuickInput" placeholder="e.g., Revise Physics Ch. 4..." />
+            <button class="m-btn m-btn-primary" id="mQuickAddBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>Priority Queue</h2>
+            <button class="m-link-btn" data-goto="goals">See All →</button>
+          </div>
+          <div id="mPriorityList" class="m-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Goals List -->
+      <section class="m-tab" id="tab-goals">
+        <div class="m-search-row">
+          <input type="search" id="mSearchInput" placeholder="Search goals or notes..." />
+          <select id="mCatFilter">
+            <option value="All">All</option>
+            <option value="Study">Study</option>
+            <option value="Exam Prep">Exam Prep</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Coding">Coding</option>
+            <option value="Health">Health</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+
+        <div class="m-pills" id="mStatusPills">
+          <button class="m-pill active" data-status="All">All</button>
+          <button class="m-pill" data-status="Active">Active</button>
+          <button class="m-pill" data-status="Completed">Done</button>
+          <button class="m-pill" data-status="Missed">Missed</button>
+        </div>
+
+        <div id="mGoalsList" class="m-list"></div>
+      </section>
+
+      <!-- Tab 3: Daily Habits -->
+      <section class="m-tab" id="tab-habits">
+        <div class="m-card">
+          <div class="m-card-head">
+            <div>
+              <h2>Daily Study &amp; Life Habits</h2>
+              <p class="m-muted">Tap today's circle to check in</p>
+            </div>
+            <button class="m-btn m-btn-sm m-btn-ghost" id="mResetDailyBtn">↻ New Day</button>
+          </div>
+          <div id="mHabitsList" class="m-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Focus Timer -->
+      <section class="m-tab" id="tab-focus">
+        <div class="m-card m-focus-card">
+          <div class="m-pills" id="mFocusPresets">
+            <button class="m-pill active" data-mins="25">25m Study</button>
+            <button class="m-pill" data-mins="45">45m Deep</button>
+            <button class="m-pill" data-mins="15">15m Sprint</button>
+            <button class="m-pill" data-mins="5">5m Break</button>
+          </div>
+
+          <div class="m-focus-ring-wrap">
+            <svg viewBox="0 0 220 220" class="m-focus-svg">
+              <circle cx="110" cy="110" r="94" class="m-ring-track"></circle>
+              <circle cx="110" cy="110" r="94" class="m-ring-prog" id="mFocusRing" stroke-dasharray="590.62" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="m-focus-center">
+              <div class="m-focus-clock" id="mFocusClock">25:00</div>
+              <div class="m-muted" id="mFocusStatus">Ready</div>
+            </div>
+          </div>
+
+          <div class="m-form-group" style="width:100%">
+            <label>Linked Goal</label>
+            <select id="mFocusGoalSelect"></select>
+          </div>
+
+          <div class="m-focus-btns">
+            <button class="m-btn m-btn-success m-btn-lg" id="mFocusToggleBtn">▶ Start</button>
+            <button class="m-btn m-btn-ghost m-btn-lg" id="mFocusResetBtn">↺ Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Stats & Settings -->
+      <section class="m-tab" id="tab-stats">
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>7-Day Consistency</h2>
+          </div>
+          <div id="mWeeklyChart"></div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>Category Progress</h2>
+          </div>
+          <div id="mCategoryChart"></div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>Student Profile &amp; Theme</h2>
+          </div>
+          <div class="m-form-group">
+            <label>Your Name</label>
+            <input type="text" id="mUserNameInput" placeholder="Student / Achiever" />
+          </div>
+          <div class="m-theme-row" id="mThemeChoices">
+            <button class="m-theme-chip" data-theme="midnight">🌙 Midnight</button>
+            <button class="m-theme-chip" data-theme="daylight">☀️ Daylight</button>
+            <button class="m-theme-chip" data-theme="emerald">🌿 Emerald</button>
+          </div>
+          <button class="m-btn m-btn-primary m-btn-full" id="mSaveProfileBtn">Save Profile</button>
+        </div>
+
+        <div class="m-card">
+          <div class="m-card-head">
+            <h2>Share &amp; Backup</h2>
+          </div>
+          <div class="m-backup-grid">
+            <button class="m-btn m-btn-ghost" id="mExportJsonBtn">💾 Backup JSON</button>
+            <label class="m-btn m-btn-ghost" style="text-align:center;cursor:pointer;">
+              📥 Restore JSON
+              <input type="file" id="mImportJsonInput" accept=".json" hidden />
+            </label>
+            <button class="m-btn m-btn-primary" id="mShareAppBtn" style="grid-column:span 2;">📤 Share App Link with Students</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Add Goal Button -->
+    <button class="m-fab" id="mFabBtn" title="Add New Goal">+</button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="m-bottom-nav" id="mBottomNav">
+      <button class="m-nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="m-nav-btn" data-tab="goals">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Goals</span>
+      </button>
+      <button class="m-nav-btn" data-tab="habits">
+        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        <span>Habits</span>
+      </button>
+      <button class="m-nav-btn" data-tab="focus">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        <span>Focus</span>
+      </button>
+      <button class="m-nav-btn" data-tab="stats">
+        <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        <span>Stats</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet Modal for Create/Edit Goal -->
+  <div class="m-sheet-backdrop hidden" id="mSheetBackdrop">
+    <div class="m-sheet">
+      <div class="m-sheet-handle"></div>
+      <div class="m-card-head">
+        <h2 id="mModalTitle">New Goal</h2>
+        <button class="m-icon-btn" id="mCloseSheetBtn">✕</button>
+      </div>
+      <form id="mGoalForm">
+        <input type="hidden" id="mGoalId" />
+        <div class="m-form-group">
+          <label>Goal Title *</label>
+          <input type="text" id="mGoalName" placeholder="e.g., Complete 2 mock tests" required />
+        </div>
+        <div class="m-form-row">
+          <div class="m-form-group">
+            <label>Category</label>
+            <select id="mGoalCategory">
+              <option value="Study">Study</option>
+              <option value="Exam Prep">Exam Prep</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Coding">Coding</option>
+              <option value="Health">Health</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="m-form-group">
+            <label>Priority</label>
+            <select id="mGoalPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="m-form-row">
+          <div class="m-form-group">
+            <label id="mHoursLabel">Deadline (Hours)</label>
+            <input type="number" id="mGoalHours" step="0.5" min="0.5" max="720" value="24" />
+          </div>
+          <div class="m-form-group" style="justify-content:flex-end;">
+            <label class="m-check-row">
+              <input type="checkbox" id="mGoalDaily" />
+              <span>Daily Habit</span>
+            </label>
+          </div>
+        </div>
+        <div class="m-form-group">
+          <label>Notes</label>
+          <input type="text" id="mGoalNotes" placeholder="Optional chapter or page numbers..." />
+        </div>
+        <div class="m-form-group">
+          <label>Subtasks (one per line)</label>
+          <textarea id="mGoalSubtasks" rows="2" placeholder="Read theory&#10;Solve 20 questions"></textarea>
+        </div>
+        <button type="submit" class="m-btn m-btn-primary m-btn-full">Save Goal</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="m-toast-wrap" id="mToastWrap"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
