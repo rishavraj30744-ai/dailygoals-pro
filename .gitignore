@@ -1,0 +1,14 @@
+# Personal user data & local state
+goals.json
+goals_history.json
+app_settings.json
+*.tmp
+
+# Python & packaging artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.apk
+.desktop_profile/

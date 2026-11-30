@@ -1,0 +1,6 @@
+{
+  "appId": "com.dailygoals.pro.student",
+  "appName": "DailyGoals Pro",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

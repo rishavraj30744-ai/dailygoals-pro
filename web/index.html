@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyGoals Pro — Personal Execution OS</title>
+  <link rel="icon" type="image/png" href="/assets/app_icon.png" />
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <img src="/assets/app_icon.png" alt="DailyGoals Pro" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">DailyGoals <span class="pro-pill">PRO</span></div>
+          <div class="brand-sub">Personal Execution OS</div>
+        </div>
+      </div>
+
+      <button class="cmd-trigger" id="openCmdBtn" title="Quick Actions (Ctrl+K)">
+        <span class="cmd-left">
+          <svg viewBox="0 0 24 24" class="icon-sm"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          Quick Action...
+        </span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="goals">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>My Goals</span>
+          <span class="nav-badge" id="navActiveBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="habits">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          <span>Daily Habits</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="focus">
+          <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          <span>Focus Studio</span>
+          <span class="focus-dot hidden" id="sidebarFocusDot"></span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings & Backup</span>
+        </button>
+      </nav>
+
+      <!-- Level & Streak Card in Sidebar -->
+      <div class="sidebar-footer">
+        <div class="xp-card">
+          <div class="xp-top">
+            <span class="xp-level" id="sidebarLevel">Level 1</span>
+            <span class="xp-streak" id="sidebarStreak">🔥 0d</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="sidebarXpFill" style="width: 0%"></div>
+          </div>
+          <div class="xp-sub" id="sidebarXpSub">0 / 200 XP to next level</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-heading" id="pageHeading">Dashboard</h1>
+          <p class="page-sub" id="pageSub">Loading today's workspace...</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="resetDailyTopBtn" title="Reset all daily habits for a fresh day">
+            ↻ Reset Daily
+          </button>
+          <button class="btn btn-ghost" id="themeQuickToggle" title="Cycle Theme">
+            🎨 Theme
+          </button>
+          <button class="btn btn-primary" id="openNewGoalBtn">
+            + New Goal
+          </button>
+        </div>
+      </header>
+
+      <!-- View 1: Executive Dashboard -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card accent-indigo">
+            <div class="kpi-head">
+              <span>Daily Completion</span>
+              <span class="kpi-icon">🎯</span>
+            </div>
+            <div class="kpi-val" id="kpiCompletionPct">0%</div>
+            <div class="kpi-meta" id="kpiCompletionMeta">0 of 0 goals done</div>
+          </div>
+          <div class="kpi-card accent-emerald">
+            <div class="kpi-head">
+              <span>Active Streak</span>
+              <span class="kpi-icon">🔥</span>
+            </div>
+            <div class="kpi-val" id="kpiStreak">0 Days</div>
+            <div class="kpi-meta" id="kpiDailyHabitsMeta">0 / 0 daily habits</div>
+          </div>
+          <div class="kpi-card accent-amber">
+            <div class="kpi-head">
+              <span>In Progress</span>
+              <span class="kpi-icon">⏳</span>
+            </div>
+            <div class="kpi-val" id="kpiActive">0</div>
+            <div class="kpi-meta" id="kpiMissedMeta">0 missed deadlines</div>
+          </div>
+          <div class="kpi-card accent-violet">
+            <div class="kpi-head">
+              <span>Deep Focus Today</span>
+              <span class="kpi-icon">⚡</span>
+            </div>
+            <div class="kpi-val" id="kpiFocusMins">0m</div>
+            <div class="kpi-meta" id="kpiFocusSessions">0 focus sessions</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left: Readiness Ring + Today's Top Priorities -->
+          <div class="panel span-7">
+            <div class="panel-header">
+              <div>
+                <h2>Today's Priority Queue</h2>
+                <p>Focus on your highest-leverage goals first</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" data-jump="goals">View All →</button>
+            </div>
+            <div class="quick-inline-add">
+              <input type="text" id="dashQuickInput" placeholder="Quick capture a goal and press Enter..." />
+              <select id="dashQuickPrio">
+                <option value="High">High Priority</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="dashQuickAddBtn">Add</button>
+            </div>
+            <div id="dashPriorityList" class="compact-goal-list"></div>
+          </div>
+
+          <!-- Right: Completion Ring & Mini Focus Widget -->
+          <div class="panel span-5">
+            <div class="panel-header">
+              <div>
+                <h2>Execution Score</h2>
+                <p>Real-time completion breakdown</p>
+              </div>
+            </div>
+            <div class="ring-showcase" id="dashDonutContainer"></div>
+
+            <div class="divider"></div>
+
+            <div class="mini-focus-box">
+              <div class="mini-focus-head">
+                <span class="mini-focus-title">⏱ Quick Focus Sprint</span>
+                <span class="mini-focus-time" id="dashFocusClock">25:00</span>
+              </div>
+              <div class="mini-focus-controls">
+                <select id="dashFocusGoalSelect"></select>
+                <button class="btn btn-sm btn-success" id="dashFocusStartBtn">▶ Start</button>
+                <button class="btn btn-sm btn-ghost" data-jump="focus">Studio</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Full Width: 7-Day Velocity Bar Chart -->
+          <div class="panel span-12">
+            <div class="panel-header">
+              <div>
+                <h2>7-Day Consistency & Velocity</h2>
+                <p>Completed vs missed goals over the past week</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" data-jump="analytics">Full Analytics →</button>
+            </div>
+            <div id="dashWeeklyChart" class="chart-box-wide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: My Goals Workspace -->
+      <section class="view" id="view-goals">
+        <div class="panel filter-panel">
+          <div class="filter-pills" id="goalStatusPills">
+            <button class="pill active" data-status="All">All</button>
+            <button class="pill" data-status="Active">Active</button>
+            <button class="pill" data-status="Completed">Completed</button>
+            <button class="pill" data-status="Missed">Missed</button>
+          </div>
+          <div class="filter-controls">
+            <input type="search" id="goalSearchInput" placeholder="Search goals or notes..." />
+            <select id="goalCategoryFilter">
+              <option value="All">All Categories</option>
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Health">Health</option>
+              <option value="Personal">Personal</option>
+              <option value="Finance">Finance</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="goalSortSelect">
+              <option value="deadline">Sort: Deadline</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="name">Sort: Name</option>
+            </select>
+            <button class="btn btn-sm btn-ghost" id="clearDoneBtn">Clear Completed</button>
+          </div>
+        </div>
+
+        <div id="goalsGrid" class="goals-grid"></div>
+      </section>
+
+      <!-- View 3: Daily Habits Tracker -->
+      <section class="view" id="view-habits">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Daily Habits Matrix</h2>
+              <p>Build unstoppable momentum — check off today's habits or reset for tomorrow</p>
+            </div>
+            <div class="header-btn-group">
+              <button class="btn btn-sm btn-ghost" id="addHabitQuickBtn">+ Add Daily Habit</button>
+              <button class="btn btn-sm btn-primary" id="habitsResetBtn">↻ Start New Day</button>
+            </div>
+          </div>
+          <div id="habitsMatrixContainer"></div>
+        </div>
+      </section>
+
+      <!-- View 4: Analytics -->
+      <section class="view" id="view-analytics">
+        <div class="analytics-grid">
+          <div class="panel span-6">
+            <div class="panel-header">
+              <div>
+                <h2>Completion Breakdown</h2>
+                <p>Current active, completed & missed ratio</p>
+              </div>
+            </div>
+            <div id="analyticsDonut" class="chart-box"></div>
+          </div>
+          <div class="panel span-6">
+            <div class="panel-header">
+              <div>
+                <h2>Category Performance</h2>
+                <p>Completed vs remaining goals by category</p>
+              </div>
+            </div>
+            <div id="analyticsCategory" class="chart-box"></div>
+          </div>
+          <div class="panel span-12">
+            <div class="panel-header">
+              <div>
+                <h2>7-Day Output & Focus Minutes</h2>
+                <p>Track daily execution volume across the week</p>
+              </div>
+            </div>
+            <div id="analyticsTrend" class="chart-box-wide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: Focus Studio -->
+      <section class="view" id="view-focus">
+        <div class="focus-studio-layout">
+          <div class="panel focus-main-card">
+            <div class="focus-mode-tabs">
+              <button class="pill active" data-mins="25">Deep Work (25m)</button>
+              <button class="pill" data-mins="45">Flow Block (45m)</button>
+              <button class="pill" data-mins="15">Sprint (15m)</button>
+              <button class="pill" data-mins="5">Break (5m)</button>
+            </div>
+
+            <div class="focus-ring-wrap">
+              <svg viewBox="0 0 240 240" class="focus-svg">
+                <circle cx="120" cy="120" r="104" class="focus-track"></circle>
+                <circle cx="120" cy="120" r="104" class="focus-progress" id="focusRingCircle" stroke-dasharray="653.45" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="focus-center">
+                <div class="focus-clock-big" id="studioFocusClock">25:00</div>
+                <div class="focus-state-label" id="studioFocusStatus">Ready to Focus</div>
+              </div>
+            </div>
+
+            <div class="focus-goal-picker">
+              <label>Working on Goal</label>
+              <select id="studioFocusGoalSelect"></select>
+            </div>
+
+            <div class="focus-cta-row">
+              <button class="btn btn-success btn-lg" id="studioFocusToggle">▶ Start Focus</button>
+              <button class="btn btn-ghost btn-lg" id="studioFocusReset">↺ Reset</button>
+              <button class="btn btn-ghost btn-lg" id="studioFocusLogEarly">✓ Log Done</button>
+            </div>
+          </div>
+
+          <div class="panel focus-stats-card">
+            <div class="panel-header">
+              <div>
+                <h2>Focus Telemetry</h2>
+                <p>Deep work invested in your goals</p>
+              </div>
+            </div>
+            <div class="focus-stat-row">
+              <div class="stat-tile">
+                <span class="stat-label">Today's Minutes</span>
+                <strong id="focusTodayMins">0m</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Sessions Today</span>
+                <strong id="focusTodaySessions">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">All-Time Focus</span>
+                <strong id="focusAllTimeMins">0m</strong>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <h3 class="sub-section-title">Time Invested Per Goal</h3>
+            <div id="focusGoalLeaderboard" class="leaderboard-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 6: Settings & Backup -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Appearance & Workspace</h2>
+                <p>Personalize your DailyGoals Pro experience</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Display Name</label>
+              <input type="text" id="settingUserName" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Daily Goal Target</label>
+              <input type="number" id="settingDailyTarget" min="1" max="50" />
+            </div>
+            <div class="form-group">
+              <label>Color Theme</label>
+              <div class="theme-selector" id="themeSelector">
+                <button class="theme-chip" data-theme="midnight">🌙 Midnight Indigo</button>
+                <button class="theme-chip" data-theme="daylight">☀️ Daylight Crisp</button>
+                <button class="theme-chip" data-theme="emerald">🌿 Emerald Slate</button>
+                <button class="theme-chip" data-theme="royal">👑 Royal Obsidian</button>
+              </div>
+            </div>
+            <div class="form-group checkbox-row">
+              <label class="toggle-label">
+                <input type="checkbox" id="settingSoundEnabled" />
+                <span>Play chime sound on goal &amp; timer completion</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" id="saveSettingsBtn">Save Preferences</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Data Backup & Portability</h2>
+                <p>Export reports or restore your goals from backup</p>
+              </div>
+            </div>
+            <div class="backup-actions">
+              <a href="/api/export/csv" class="btn btn-ghost full-btn">📄 Export Goals as CSV Report</a>
+              <a href="/api/export/json" class="btn btn-ghost full-btn">💾 Download Full JSON Backup</a>
+              <label class="btn btn-primary full-btn file-btn">
+                📥 Import / Restore JSON Backup
+                <input type="file" id="importJsonInput" accept=".json" hidden />
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="about-pro-box">
+              <div class="about-title">DailyGoals Pro Desktop Edition</div>
+              <p>Offline-first local persistence in <code>goals.json</code> &amp; <code>goals_history.json</code>. Built for zero-distraction daily execution.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Goal Modal -->
+  <div class="modal-backdrop hidden" id="goalModalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="goalModalTitle">Create New Goal</h2>
+        <button class="icon-close" id="closeGoalModalBtn">✕</button>
+      </div>
+      <form id="goalModalForm">
+        <input type="hidden" id="modalGoalId" />
+        <div class="form-group">
+          <label>Goal Title *</label>
+          <input type="text" id="modalGoalName" placeholder="e.g., Ship landing page v2" required />
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="modalGoalCategory">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Health">Health</option>
+              <option value="Personal">Personal</option>
+              <option value="Finance">Finance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="modalGoalPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="modalHoursLabel">Time Limit (Hours)</label>
+            <input type="number" id="modalGoalHours" step="0.5" min="0.5" max="720" value="24" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes / Success Criteria</label>
+          <textarea id="modalGoalNotes" rows="2" placeholder="Optional details or definition of done..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Subtasks / Checklist (one per line)</label>
+          <textarea id="modalGoalSubtasks" rows="3" placeholder="Step 1: Draft outline&#10;Step 2: Review &amp; polish"></textarea>
+        </div>
+        <div class="form-group checkbox-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="modalGoalDaily" />
+            <span>Recurring Daily Habit (track in 7-day habit matrix)</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelGoalModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveGoalModalBtn">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="cmdBackdrop">
+    <div class="cmd-card">
+      <input type="text" id="cmdInput" placeholder="Type a command or quick-add a goal..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
